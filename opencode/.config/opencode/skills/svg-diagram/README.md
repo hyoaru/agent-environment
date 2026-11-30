@@ -1,6 +1,6 @@
 # svg-diagram
 
-A house style for hand-written SVG diagrams, UI screens, and wireframes your agent can follow — the layout arithmetic, a token-based colour system, and a zero-dependency linter that proves it did.
+A house style for hand-written SVG diagrams your agent can follow — the layout arithmetic, a token-based colour system, and a zero-dependency linter that proves it did.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills-7C3AED.svg)](https://github.com/vercel-labs/skills)

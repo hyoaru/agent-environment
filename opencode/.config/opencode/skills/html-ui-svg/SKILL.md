@@ -17,11 +17,66 @@ HTML is the source of truth. Tailwind does layout. Chrome renders. `dom2svg` exp
 
 ## Source rules
 
-- Use the 4px grid, 8px rhythm, and uniform control heights from the `svg-diagram` UI grid rules.
+- Use the 4px grid, 8px rhythm, and uniform control heights described below.
 - Use hex colour tokens for anything that must survive older SVG renderers. Tailwind v4's default palette emits `oklch()`, which librsvg and older tools ignore. Prefer `bg-[#f8fafc]`, `text-[#0f172a]`, or a custom theme defined in sRGB.
 - Use system fonts or a font you control. A missing font changes text width in the SVG.
 - Keep one root element with a known id, for example `#app`.
 - Do not rely on hover, animation, or script state in the exported artifact.
+
+## Grid
+
+Use a 4px base grid and an 8px rhythm. Every padding, gap, width, and height is a multiple of 4; spacing prefers multiples of 8.
+
+| **Pixels** | **Tailwind** | **Use** |
+| --- | --- | --- |
+| 4 | `p-1`, `gap-1` | Tight icon offset only |
+| 8 | `p-2`, `gap-2` | Row gap, label-to-control inset |
+| 16 | `p-4`, `gap-4` | Panel padding, group gutter |
+| 24 | `p-6`, `gap-6` | Section gutter |
+| 32 | `h-8`, `w-8` | Standard control height |
+
+### Columns
+
+- Give the root a real window width: `w-[1064px]`, not `w-full`.
+- Use CSS grid with an explicit template, not absolute positioning.
+- Declare the columns once and reuse the same template on every row:
+
+```html
+<div class="grid grid-cols-[264px_1fr] gap-6">
+```
+
+- A control column keeps one width across all rows, even when values are shorter.
+- Size a column for its longest label or value, then add the gutter.
+
+### Rows
+
+- Pick one control height: `h-7` (28px), `h-8` (32px), or `h-9` (36px). Use `h-8` by default.
+- Row gap: `gap-2` (8px). Every row in a panel uses the same rhythm.
+- Center labels and controls with `items-center`; do not align text tops by eye.
+- Checkbox: `h-4 w-4`, `gap-2` to its label.
+- Let the panel height come from content. If fixed, compute `padding × 2 + rows × control height + gaps`.
+
+### Text
+
+- Input text starts 8px from the control edge: `px-2`.
+- Never center text inside an input, select, or table cell. Use `text-left`.
+- Placeholder text keeps body size and muted colour.
+- Keep `whitespace-nowrap` off unless the control truly must not wrap.
+- Numeric table columns right-align; form inputs and free text left-align.
+
+### Example
+
+```html
+<section class="grid gap-2 rounded-lg border border-[#cbd5e1] bg-[#f8fafc] p-4">
+  <div class="grid grid-cols-[120px_1fr_64px] items-center gap-2">
+    <label class="text-[12.5px] font-semibold text-[#0f172a]">Duration:</label>
+    <div class="flex h-8 items-center rounded border border-[#94a3b8] bg-[#ffffff] px-2">
+      <span class="text-[12.5px] text-[#0f172a]">60</span>
+    </div>
+    <span class="text-[12.5px] text-[#64748b]">mins</span>
+  </div>
+</section>
+```
 
 ## Export
 
@@ -68,6 +123,12 @@ rsvg-convert -o review.png out.svg
 
 ## Verification
 
+- Every padding, gap, width, and height is a multiple of 4; spacing prefers 8.
+- Every row reuses the same `grid-cols` template.
+- Control heights are uniform within a panel.
+- Input text starts 8px inside the control.
+- No label touches or overlaps its control.
+- Panel height comes from content, with no leftover sliver.
 - SVG opens in Chrome with the same text, spacing, colours, and clipping as the HTML.
 - SVG opens in a non-browser renderer without missing text or black `oklch()` fills.
 - Text remains selectable unless `textToPath` was deliberately enabled.
