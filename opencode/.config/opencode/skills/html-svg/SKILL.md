@@ -1,9 +1,9 @@
 ---
-name: html-ui-svg
-description: Author UI screens and wireframes in HTML with Tailwind, review them in a real browser, then export native SVG with the vendored dom2svg library. Use for desktop app mockups, forms, settings screens, dashboards, and any UI that must become a portable SVG artifact. Do not use for architecture diagrams or hand-authored SVG.
+name: html-svg
+description: Author visual work in HTML with Tailwind and inline SVG, review it in a real browser, then export native SVG with the vendored dom2svg library. Use for UI screens, wireframes, diagrams, flowcharts, architecture figures, charts, icons, and illustrations. Do not answer visual requests with ASCII art or Mermaid prose.
 ---
 
-# HTML UI to SVG
+# HTML to SVG
 
 HTML is the source of truth. Tailwind does layout. Chrome renders. `dom2svg` exports native SVG. Never hand-edit the exported SVG.
 
@@ -78,6 +78,16 @@ Use a 4px base grid and an 8px rhythm. Every padding, gap, width, and height is 
 </section>
 ```
 
+## Diagrams and charts
+
+Build diagram nodes as HTML boxes. Draw connectors as an inline `<svg>` layer positioned over the same canvas. `dom2svg` handles mixed HTML and SVG trees.
+
+- Put nodes on the grid. Use absolute positioning only for the connector layer.
+- Keep the connector `<svg>` last in the DOM so it paints above the nodes.
+- Export the whole canvas, not individual nodes.
+- Draw chart marks as HTML bars or inline SVG. Use the same hex colour tokens.
+- Keep labels as HTML text, not outlined paths.
+
 ## Export
 
 Load the page over local HTTP, not `file://`, so browser module imports work.
@@ -144,5 +154,4 @@ rsvg-convert -o review.png out.svg
 
 - `design-taste-frontend` for visual direction, browser inspection, and screenshot critique.
 - `impeccable` for app-screen craft and review.
-- `svg-diagram` for diagrams only. Do not use it to hand-build UI screens.
 - `screenshot-annotation` when the exported screenshot needs documentation callouts.

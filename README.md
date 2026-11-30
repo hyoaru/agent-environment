@@ -91,8 +91,7 @@ Three sources:
 | [mattpocock/skills](https://github.com/mattpocock/skills) | 32 | engineering and productivity workflows |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 1 | page design with browser checks |
 | [impeccable](https://github.com/pbakaus/impeccable) | 1 | design vocabulary, critique and slop detector |
-| [svg-diagram](https://github.com/bybit-exchange/svg-diagram) | 1 | hand-written SVG diagrams plus a zero-dependency linter |
-| local | 2 | `labview-project-reader`, `screenshot-annotation`; the former vendors [junior941230/labview-vi-reader](https://github.com/junior941230/labview-vi-reader) |
+| local | 3 | `labview-project-reader`, `screenshot-annotation`, `html-svg`; the first vendors [junior941230/labview-vi-reader](https://github.com/junior941230/labview-vi-reader) |
 | [awesome-copilot](https://github.com/github/awesome-copilot) | 1 | ImageMagick recipes for resize, convert, metadata |
 
 All are MIT except `impeccable` (Apache-2.0). All vendored here as plain files.
@@ -183,7 +182,7 @@ Catalogue below lists every skill.
 
 | Skill | What | When |
 |---|---|---|
-| `svg-diagram` | House style for hand-written SVG: layout, colour, `svg-lint` | flowchart or architecture figure |
+| `html-svg` | HTML and Tailwind visual authoring, native SVG export | UI screen, diagram, chart, or icon |
 | `screenshot-annotation` | Crop, overlay, render and sync annotated app screenshots | add or refresh handbook screenshots |
 
 **Context and research**

@@ -101,4 +101,4 @@ magick wallpaper.jpg -resize 2560x1440^ -gravity center -extent 2560x1440 out.pn
 
 - Large batches are memory-hungry; process in chunks.
 - Some formats need extra delegates (HEIC, RAW, AVIF). Check `magick -list format`.
-- Vector output (SVG, PDF) rasterises; unrelated to `svg-diagram`, which authors SVG.
+- Vector output (SVG, PDF) rasterises; unrelated to `html-svg`, which authors SVG from HTML.

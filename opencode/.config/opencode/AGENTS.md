@@ -14,7 +14,7 @@ Do not use `blob:` or `data:` URLs. Convert SVG to PNG before display.
 
 ## Diagrams
 
-Any request for a diagram, chart, flowchart, architecture figure, sequence, flow, icon, illustration, or hand-authored SVG is a `svg-diagram` skill task. Load the `svg-diagram` skill before writing SVG XML or replying with ASCII art. That skill is the only sanctioned way to produce visual work here.
+Any request for visual work — UI screen, wireframe, diagram, chart, flowchart, architecture figure, icon, illustration, or SVG — is an `html-svg` skill task. Load `html-svg` before writing HTML or SVG, or replying with ASCII art. It is the only sanctioned way to produce visual work here.
 
 <!-- caveman-begin -->
 Respond terse like smart caveman. All technical substance stay. Only fluff die.
