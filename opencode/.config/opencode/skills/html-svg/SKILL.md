@@ -17,6 +17,7 @@ HTML is the source of truth. Tailwind does layout. Chrome renders. `dom2svg` exp
 
 ## Source rules
 
+- When `design-taste-frontend` or `impeccable` governs the work, their tokens, type scale, and house rules override every example value in this skill. This skill then owns only layout mechanics and export.
 - Use the 4px grid, 8px rhythm, and uniform control heights described below.
 - Use hex colour tokens for anything that must survive older SVG renderers. Tailwind v4's default palette emits `oklch()`, which librsvg and older tools ignore. Prefer `bg-[#f8fafc]`, `text-[#0f172a]`, or a custom theme defined in sRGB.
 - Use system fonts or a font you control. A missing font changes text width in the SVG.
@@ -78,6 +79,8 @@ Use a 4px base grid and an 8px rhythm. Every padding, gap, width, and height is 
 </section>
 ```
 
+The example values suit app screens and diagrams. For pages, take sizes, case, and type roles from the taste direction instead — the small uppercase labels above would fail its gate.
+
 ## Diagrams and charts
 
 Build diagram nodes as HTML boxes. Draw connectors as an inline `<svg>` layer positioned over the same canvas. `dom2svg` handles mixed HTML and SVG trees.
@@ -108,6 +111,7 @@ const svg = result.toString()
 - `compat: 'inkscape'` strips those to portable primitives. Use for files that must open in Inkscape, Figma, print tools, or older renderers.
 - `textToPath` stays disabled. The font dependency is not vendored.
 - Use `domToSvg`, not the upstream CLI. The CLI disables the Chrome sandbox and bypasses CSP.
+- For taste-governed work, export with `compat: 'inkscape'` and run that skill's gate on the final artifact before calling the SVG done.
 
 Capture the serialized SVG with Chrome headless:
 

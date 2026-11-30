@@ -330,6 +330,10 @@ Inspect what the visitor receives. With a build step, run the last gate on the p
 dev server: minifiers and bundlers change what ships (one dropped a `backdrop-filter` that the dev
 server showed). The inspector warns when it is looking at a dev server.
 
+When the deliverable is a portable SVG file rather than the page itself, produce it with the `html-svg`
+skill: build to this run's tokens, export through its pipeline, and re-run this gate on the final
+artifact. The direction sheet's type and colour roles win over that skill's example values.
+
 ### 8. Look
 
 Passing the gate means nothing banned was measured. It does not mean the page is good. Open the

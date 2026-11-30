@@ -96,6 +96,10 @@ Sources:
 
 All are MIT except `impeccable` (Apache-2.0). All vendored here as plain files.
 
+When skills overlap, the more specific one wins on its own ground: `design-taste-frontend`
+owns look and gate, `html-svg` owns layout mechanics and SVG export, `impeccable` owns
+product-surface process. Each SKILL.md states this where it matters.
+
 Catalogue below lists every skill.
 
 ### Catalogue
@@ -149,7 +153,7 @@ Catalogue below lists every skill.
 | `implement-spec` | Whole spec, parallel subagents | big spec |
 | `tdd` | Red-green-refactor, vertical slices | test-first work |
 | `diagnosing-bugs` | Reproduce, minimise, instrument, fix, regress | hard bug or perf drop |
-| `prototype` | Throwaway prototype | "does this model feel right" |
+| `prototype` | Throwaway prototype: single-file logic demo, or 3 UI variants on one route | "does this model feel right", "what should this look like" |
 
 **Review and close**
 
