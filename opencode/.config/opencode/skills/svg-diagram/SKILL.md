@@ -1,13 +1,13 @@
 ---
 name: svg-diagram
-description: Hand-authored SVG graphics — diagrams, icons, illustrations, charts, and figures. Load this skill whenever you draw, sketch, plot, or visualize anything as SVG, and always before writing SVG XML. Triggers - "draw a diagram", "make an icon", "svg", "illustration", "figure", "chart", "visualize this", "replace this ascii art". Never answer a diagram request with ASCII art or Mermaid prose. Ships a bundled SVG linter, tuned for diagrams. For one-shot generation, prefer invoking it from a subagent so the main context does not carry this skill plus the SVG XML; for multi-round tweaking, use it directly in the main context.
+description: Hand-authored SVG graphics — diagrams, icons, illustrations, charts, figures, UI screens, and wireframes. Load this skill whenever you draw, sketch, plot, mock up, or visualize anything as SVG, and always before writing SVG XML. Triggers - "draw a diagram", "make an icon", "svg", "illustration", "figure", "chart", "UI mockup", "wireframe", "desktop app screen", "visualize this", "replace this ascii art". Never answer a diagram request with ASCII art or Mermaid prose. Ships a bundled SVG linter, tuned for diagrams. For one-shot generation, prefer invoking it from a subagent so the main context does not carry this skill plus the SVG XML; for multi-round tweaking, use it directly in the main context.
 ---
 
 # SVG Graphics Conventions
 
-This skill covers hand-authored SVG as a family: diagrams, icons, illustrations, charts, and figures. The name is kept for compatibility; the rules are not limited to diagrams.
+This skill covers hand-authored SVG as a family: diagrams, icons, illustrations, charts, figures, UI screens, and wireframes. The name is kept for compatibility; the rules are not limited to diagrams.
 
-Most rules are universal. Sections marked **diagrams only** do not apply to icons or illustrations.
+Most rules are universal. Sections marked **diagrams only** do not apply to icons, illustrations, or UI screens.
 
 ## Choose the graphic mode
 
@@ -17,6 +17,7 @@ Most rules are universal. Sections marked **diagrams only** do not apply to icon
 | Icon | App icon, mark, favicon, badge | Silhouette, safe area, small-size test, export set. Skip connectors and box layout. |
 | Illustration | Cover, explainer, poster, spot art | Composition, focal point, negative space, typography, colour. Skip connector math. |
 | Chart | Bar, line, scatter, gauge | Diagram layout plus data marks, axes, labels, and legend placement. |
+| UI screen | Desktop app, form, dashboard, settings, wireframe | Grid layout, control alignment, UI typography. Skip connectors and centered node cards. |
 
 If one SVG mixes modes, apply the stricter rule for each part. Do not force flowchart boxes onto an icon or illustration.
 
@@ -192,6 +193,57 @@ The 0.35 factor is an empirical value for "optical glyph center to baseline" (ro
 | Simple list | 400px |
 | Flowchart | 600–700px |
 | Architecture diagram | 700–800px |
+| UI screen | 1064px default; use the real window width for a desktop app |
+
+## Grid layout (UI screens)
+
+UI screens and wireframes use a grid. The diagram rules above still govern spacing and containment, but **replace centered node text**: form labels and values align left, and every row follows the same column lines.
+
+**Base grid 4px, rhythm 8px.** Round every x, y, width, height, padding, and gutter to a multiple of 4; use multiples of 8 for spacing. Treat a 4px miss as a bug unless a glyph or icon needs optical correction.
+
+**Declare columns before placing anything.** Put the column x positions in one comment at the top of the screen. Every row reuses those values, so a short label never shifts its control.
+
+```xml
+<!-- grid: 4px. columns: label x=40, field x=120 w=160, unit x=288 -->
+```
+
+**Rows**
+- Pick one control height for the screen: 28, 32, or 36px. Use 32 by default.
+- Row pitch = control height + 8px. Every row in a panel uses the same pitch.
+- Align row tops, not text tops. All controls in a row share `y` and `height`.
+- Center label text against the control: `baseline = control y + control height / 2 + font-size × 0.35`.
+- Panel height = `2 × padding + rows × control height + (rows − 1) × row gap`.
+- Checkbox: 16×16 box, 8px to its label, both centered on the row.
+
+**Columns and gutters**
+- Label to control: 8px.
+- Control group to next group: 16–24px.
+- Panel padding: 16 or 24px.
+- A control column keeps one width across all rows, even when values are shorter. Size it for the longest value plus 8px inset on each side.
+- Numeric table columns right-align; form inputs and free text left-align.
+
+**Text inside controls**
+- Input text starts 8px from the control's left edge. Never center it.
+- Placeholder text uses the body size and `muted`; it does not shrink.
+- Labels and control text share a baseline. Do not use diagram card centering here.
+
+```xml
+<!-- Panel: x=24, y=64, w=312, h=104; padding 16; rows y=80 and y=120 -->
+<rect x="24" y="64" width="312" height="104" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="100" font-size="12.5">Duration</text>
+<rect x="120" y="80" width="160" height="32" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="128" y="100" font-size="12.5">60</text>
+<text x="288" y="100" font-size="12.5" fill="#64748b">mins</text>
+
+<text x="40" y="140" font-size="12.5">Gas 1</text>
+<rect x="120" y="120" width="160" height="32" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="128" y="140" font-size="12.5">1%</text>
+<text x="288" y="140" font-size="12.5" fill="#64748b">H2</text>
+```
+
+**Verify by measurement.** Check each column against the comment, each row's `y` against the pitch, and every label baseline against its control center. A screen that looks close but misses the grid by 2–4px is not finished.
+
+The bundled linter targets diagrams. Do not gate a UI screen on its centered-box, connector, or 25px block-spacing checks; use the grid measurements above instead.
 
 ## Connector rules (diagrams only)
 
@@ -713,6 +765,15 @@ svg += f'<text>{svg_escape(team_name)}</text>'
 - [ ] Fonts are declared in `<style>` and use system faces.
 - [ ] Every element sits inside the visible viewBox.
 - [ ] No clipped text and no unexplained `<g transform>` offsets.
+
+### UI screens
+
+- [ ] Every x, y, width, and height snaps to the 4px grid; spacing uses the 8px rhythm.
+- [ ] Every row reuses the declared column x positions and control widths.
+- [ ] Control heights and row pitch are uniform within a panel.
+- [ ] Label and control text share a baseline; input text starts 8px inside the control.
+- [ ] Panel height equals padding + rows + gaps, with no leftover sliver.
+- [ ] Nothing is centered inside a form control or table cell.
 
 ### Diagrams
 
