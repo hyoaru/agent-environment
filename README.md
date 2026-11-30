@@ -29,7 +29,7 @@ opencode/.config/opencode/
 ├── agents/                    # 3 subagents (cavecrew)
 ├── commands/                  # 9 custom slash commands
 ├── plugins/caveman/           # local caveman plugin
-└── skills/                    # 48 skills
+└── skills/                    # 41 skills
 ```
 
 ### Agents
@@ -79,20 +79,20 @@ ponytail is registered by package name rather than by file.
 
 ### Skills
 
-48 skill directories in `skills/<name>/SKILL.md`. Skills are loaded by the
+41 skill directories in `skills/<name>/SKILL.md`. Skills are loaded by the
 model through the `skill` tool, on demand. They are not slash commands.
 
-Three sources:
+Sources:
 
-| Source | Count | Notes |
-|---|---|---|
-| caveman suite | 9 | `caveman*`, `megacave`, `ultracave`, `cavecrew` |
-| [no-ai-slop](https://github.com/petergyang/no-ai-slop) | 1 | removes AI writing patterns |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 32 | engineering and productivity workflows |
-| [taste-skill](https://github.com/Leonxlnx/taste-skill) | 1 | page design with browser checks |
-| [impeccable](https://github.com/pbakaus/impeccable) | 1 | design vocabulary, critique and slop detector |
-| local | 3 | `labview-project-reader`, `screenshot-annotation`, `html-svg`; the first vendors [junior941230/labview-vi-reader](https://github.com/junior941230/labview-vi-reader) |
-| [awesome-copilot](https://github.com/github/awesome-copilot) | 1 | ImageMagick recipes for resize, convert, metadata |
+| Source | Notes |
+|---|---|
+| caveman suite | `caveman*`, `megacave`, `ultracave`, `cavecrew` |
+| [no-ai-slop](https://github.com/petergyang/no-ai-slop) | removes AI writing patterns |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | engineering and productivity workflows |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | page design with browser checks |
+| [impeccable](https://github.com/pbakaus/impeccable) | design vocabulary, critique and slop detector |
+| local | `labview-project-reader`, `screenshot-annotation`, `html-svg`; the first vendors [junior941230/labview-vi-reader](https://github.com/junior941230/labview-vi-reader) |
+| [awesome-copilot](https://github.com/github/awesome-copilot) | ImageMagick recipes for resize, convert, metadata |
 
 All are MIT except `impeccable` (Apache-2.0). All vendored here as plain files.
 
@@ -120,9 +120,6 @@ Catalogue below lists every skill.
 |---|---|---|
 | `no-ai-slop` | Strip AI writing patterns, or detect them | draft sounds like AI |
 | `writing-for-agents` | Write skills, `AGENTS.md`, `CLAUDE.md` | authoring agent docs |
-| `writing-fragments` | Mine raw fragments, no structure | early ideation |
-| `writing-shape` | Shape material paragraph by paragraph | drafting an article |
-| `writing-beats` | Assemble material into a journey of beats | structuring a piece |
 
 **Think and decide**
 
@@ -132,7 +129,6 @@ Catalogue below lists every skill.
 | `grill-me` | Same, non-code use | refine a plan |
 | `grill-with-docs` | Grill, building glossary and ADRs | plan needs shared language |
 | `ask-matt` | Router: which skill fits | unsure what to use |
-| `loop-me` | Grill specs for workspace workflows | designing a workflow |
 | `to-questionnaire` | Turn a blocked decision into a questionnaire | answer needs someone else |
 
 **Spec and tickets**
@@ -190,9 +186,7 @@ Catalogue below lists every skill.
 | Skill | What | When |
 |---|---|---|
 | `handoff` | Compact conversation into a handoff doc | switching agent |
-| `chief-of-staff` | Long goal, subagents in one session | multi-hour task |
 | `wait-what` | Re-pitch a message that missed | "didn't land" |
-| `research` | Cited Markdown from primary sources | need facts gathered |
 | `labview-project-reader` | Reads `.vi`, `.lvclass`, `.lvproj` without LabVIEW | legacy LabVIEW project |
 | `image-manipulation-image-magick` | ImageMagick: resize, convert, batch, metadata | image batch work |
 
@@ -201,7 +195,6 @@ Catalogue below lists every skill.
 | Skill | What | When |
 |---|---|---|
 | `teach` | Teach a concept over sessions | learning something |
-| `wizard` | Bash wizard for human-only steps | infra, secrets, dashboards |
 
 **Ponytail** (npm plugin, not in `skills/`)
 
