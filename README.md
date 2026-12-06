@@ -5,7 +5,7 @@ harness reads from `$HOME`. Today that is OpenCode only; Codex and Claude Code
 would slot in beside it as `codex/` and `claude/` when needed.
 
 ```
-ai/
+agent-environment/
 ├── README.md
 └── opencode/.config/opencode/     # linked to ~/.config/opencode
 ```
@@ -16,7 +16,7 @@ ai/
 these files directly. Edit either path; there is no copy step.
 
 ```sh
-ln -s ~/ai/opencode/.config/opencode ~/.config/opencode
+ln -s ~/agent-environment/opencode/.config/opencode ~/.config/opencode
 ```
 
 ### Layout
